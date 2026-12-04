@@ -25,7 +25,13 @@ int send_metrics_json(const char *json_payload)
         headers,
         "Content-Type: application/json");
 
+    struct curl_slist *connect_to = NULL;
+    connect_to = curl_slist_append(
+        connect_to,
+        "192.168.56.102:7069:192.168.56.1:7069");
+
     curl_easy_setopt(curl, CURLOPT_URL, API_URL);
+    curl_easy_setopt(curl, CURLOPT_CONNECT_TO, connect_to);
     curl_easy_setopt(curl, CURLOPT_POST, 1L);
     curl_easy_setopt(curl, CURLOPT_POSTFIELDS, json_payload);
     curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
@@ -54,6 +60,7 @@ int send_metrics_json(const char *json_payload)
     }
 
     curl_slist_free_all(headers);
+    curl_slist_free_all(connect_to);
     curl_easy_cleanup(curl);
 
     if (result == CURLE_OK &&
