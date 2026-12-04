@@ -55,8 +55,11 @@ function updateDashboard(metric) {
 
     document.getElementById("diskDetails").textContent =
         `${metric.disk.usedGb} GB used / ${metric.disk.availableGb} GB available`;
+    const timestamp = metric.timestamp.endsWith("Z")
+    ? metric.timestamp
+    : `${metric.timestamp}Z`;
 
-    const heartbeat = new Date(metric.timestamp);
+    const heartbeat = new Date(timestamp);
     document.getElementById("lastHeartbeat").textContent =
         heartbeat.toLocaleString();
 
