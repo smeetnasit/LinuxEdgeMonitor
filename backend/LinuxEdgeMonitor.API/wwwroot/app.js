@@ -2,6 +2,14 @@ const DEVICE_ID = "DEV-1001";
 const API_BASE = "/api/metrics";
 const HEARTBEAT_TIMEOUT_MS = 15000;
 
+function formatTimestamp(value) {
+    const utcValue = value.endsWith("Z") ? value : `${value}Z`;
+    return new Date(utcValue).toLocaleString("de-DE", {
+        timeZone: "Europe/Berlin",
+        hourCycle: "h23"
+    });
+}
+
 async function loadLatestMetrics() {
     const response = await fetch(
         `${API_BASE}/${DEVICE_ID}/latest`
@@ -61,7 +69,7 @@ function updateDashboard(metric) {
 
     const heartbeat = new Date(timestamp);
     document.getElementById("lastHeartbeat").textContent =
-        heartbeat.toLocaleString();
+    formatTimestamp(metric.timestamp);
 
     const age = Date.now() - heartbeat.getTime();
     const isOnline =
@@ -92,7 +100,7 @@ function updateHistory(metrics) {
         .slice(0, 20)
         .map(metric => `
             <tr>
-                <td>${new Date(metric.timestamp).toLocaleString()}</td>
+                <td>${formatTimestamp(metric.timestamp)}</td>
                 <td>${metric.cpu.usagePercentage.toFixed(2)}%</td>
                 <td>${metric.memory.usagePercentage.toFixed(2)}%</td>
                 <td>${metric.disk.usagePercentage.toFixed(2)}%</td>
