@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinuxEdgeMonitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>LinuxEdgeMonitor</h1>
+            <span id="status" class="status">Connecting...</span>
+        </header>
+
+        <section class="device">
+            <span>Device ID: <strong id="deviceId">DEV-1001</strong></span>
+            <span>Agent: <strong id="agentVersion">-</strong></span>
+            <span>Last updated: <strong id="lastUpdated">-</strong></span>
+        </section>
+
+        <section class="metrics">
+            <article class="metric">
+                <h2>CPU Usage</h2>
+                <p id="cpu">--%</p>
+            </article>
+            <article class="metric">
+                <h2>Memory Usage</h2>
+                <p id="memory">--%</p>
+                <small id="memoryDetails">-</small>
+            </article>
+            <article class="metric">
+                <h2>Disk Usage</h2>
+                <p id="disk">--%</p>
+                <small id="diskDetails">-</small>
+            </article>
+        </section>
+
+        <section class="history">
+            <h2>Recent Metrics</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>CPU</th>
+                            <th>Memory</th>
+                            <th>Disk</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="4">Loading metrics...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>LinuxEdgeMonitor | Automatic refresh every 5 seconds</footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
