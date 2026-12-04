@@ -1,5 +1,6 @@
 const DEVICE_ID = "DEV-1001";
 const API_BASE = "/api/metrics";
+const HEARTBEAT_TIMEOUT_MS = 15000;
 
 async function loadLatestMetrics() {
     const response = await fetch(
@@ -55,8 +56,22 @@ function updateDashboard(metric) {
     document.getElementById("diskDetails").textContent =
         `${metric.disk.usedGb} GB used / ${metric.disk.availableGb} GB available`;
 
-    document.getElementById("lastUpdated").textContent =
-        new Date(metric.timestamp).toLocaleString();
+    const heartbeat = new Date(metric.timestamp);
+    document.getElementById("lastHeartbeat").textContent =
+        heartbeat.toLocaleString();
+
+    const age = Date.now() - heartbeat.getTime();
+    const isOnline =
+        Number.isFinite(heartbeat.getTime()) &&
+        age >= -5000 &&
+        age <= HEARTBEAT_TIMEOUT_MS;
+
+    const status = document.getElementById("status");
+
+    status.textContent = isOnline ? "Online" : "Offline";
+    status.className = isOnline
+        ? "status online"
+        : "status offline";
 }
 
 function updateHistory(metrics) {
@@ -84,24 +99,22 @@ function updateHistory(metrics) {
 }
 
 async function refreshDashboard() {
-    const status = document.getElementById("status");
-
     try {
-        const [latest, history] = await Promise.all([
-            loadLatestMetrics(),
-            loadHistory()
-        ]);
-
+        const latest = await loadLatestMetrics();
         updateDashboard(latest);
-        updateHistory(history);
-
-        status.textContent = "Online";
-        status.className = "status online";
     } catch (error) {
-        console.error("Dashboard error:", error);
+        console.error("Latest metrics error:", error);
 
+        const status = document.getElementById("status");
         status.textContent = "Offline";
         status.className = "status offline";
+    }
+
+    try {
+        const history = await loadHistory();
+        updateHistory(history);
+    } catch (error) {
+        console.error("History error:", error);
     }
 }
 
