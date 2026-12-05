@@ -62,11 +62,21 @@ int read_disk_counters(struct DiskCounters *counters)
             continue;
         }
 
-        size_t name_length = strlen(device_name);
+                /* Detect partitions using sysfs instead of device-name patterns. */
+        char partition_path[256];
 
-        if (name_length > 0 &&
-            isdigit((unsigned char)device_name[name_length - 1]))
+        snprintf(
+            partition_path,
+            sizeof(partition_path),
+            "/sys/class/block/%s/partition",
+            device_name
+        );
+
+        FILE *partition_file = fopen(partition_path, "r");
+
+        if (partition_file != NULL)
         {
+            fclose(partition_file);
             continue;
         }
 
