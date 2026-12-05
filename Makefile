@@ -47,10 +47,10 @@ test: $(TEST_TARGET) $(MEMORY_TEST_TARGET) $(DISK_SPACE_TEST_TARGET) $(DISK_IO_T
 	./$(DISK_SPACE_TEST_TARGET)
 	./$(DISK_IO_TEST_TARGET)
 	./$(METRICS_VALIDATION_TEST_TARGET)
-	$(PYTHON) tests/validate_metrics.py
+	$(PYTHON) tests/validate_metrics.py tests/fixtures/metrics_samples.jsonl
 	$(PYTHON) tests/test_integration.py
 	$(PYTHON) tests/test_negative_integration.py
-	$(PYTHON) tests/validate_metrics.py
+	$(PYTHON) tests/validate_metrics.py tests/fixtures/metrics_samples.jsonl
 
 $(TEST_TARGET): tests/test_cpu_monitor.c agent/src/cpu_monitor.c agent/include/cpu_monitor.h
 	$(CC) $(CFLAGS) tests/test_cpu_monitor.c agent/src/cpu_monitor.c -o $@

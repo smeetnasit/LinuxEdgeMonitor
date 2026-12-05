@@ -172,6 +172,8 @@ int main(void)
                 &disk,
                 &disk_io) == 0)
             {
+                 printf("%s\n", json_buffer);
+                 fflush(stdout);
                 if (send_metrics_json(json_buffer) != 0)
                 {
                     fprintf(

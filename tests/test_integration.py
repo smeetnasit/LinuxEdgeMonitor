@@ -16,7 +16,7 @@ AGENT = Path(
 SCHEMA_FILE = PROJECT_ROOT / "docs/metrics.schema.json"
 
 MINIMUM_SAMPLES = 2
-TEST_DURATION_SECONDS = 12
+TEST_DURATION_SECONDS = 18
 
 
 def load_validator():
